@@ -1,0 +1,8 @@
+# 공개하면 안 되는 것 / 내부용
+js/map-key.js
+README.md
+전달용/
+.claude/
+*.zip
+Thumbs.db
+desktop.ini
