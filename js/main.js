@@ -47,31 +47,32 @@
   }
   go(0);
 
-  /* ── Rooms slider: arrow buttons + mouse drag ── */
-  const track = document.getElementById("roomsTrack");
-  const cardStep = () => {
-    const card = track.querySelector(".room-card");
-    return card ? card.getBoundingClientRect().width + 26 : 400;
-  };
-  document.querySelectorAll(".slider-btn").forEach((btn) =>
-    btn.addEventListener("click", () => track.scrollBy({ left: cardStep() * Number(btn.dataset.dir), behavior: "smooth" }))
-  );
-  let isDown = false, startX = 0, startLeft = 0, moved = false;
-  track.addEventListener("mousedown", (e) => {
-    isDown = true; moved = false; startX = e.pageX; startLeft = track.scrollLeft;
-    track.classList.add("is-dragging");
+  /* ── Rooms sliders (침대 1개 / 트윈): arrow buttons + mouse drag ── */
+  document.querySelectorAll(".rooms__track").forEach((track) => {
+    const cardStep = () => {
+      const card = track.querySelector(".room-card");
+      return card ? card.getBoundingClientRect().width + 26 : 400;
+    };
+    document.querySelectorAll(`.slider-nav[data-track="${track.id}"] .slider-btn`).forEach((btn) =>
+      btn.addEventListener("click", () => track.scrollBy({ left: cardStep() * Number(btn.dataset.dir), behavior: "smooth" }))
+    );
+    let isDown = false, startX = 0, startLeft = 0, moved = false;
+    track.addEventListener("mousedown", (e) => {
+      isDown = true; moved = false; startX = e.pageX; startLeft = track.scrollLeft;
+      track.classList.add("is-dragging");
+    });
+    window.addEventListener("mouseup", () => {
+      if (!isDown) return;
+      isDown = false; track.classList.remove("is-dragging");
+    });
+    track.addEventListener("mousemove", (e) => {
+      if (!isDown) return;
+      const dx = e.pageX - startX;
+      if (Math.abs(dx) > 4) moved = true;
+      track.scrollLeft = startLeft - dx;
+    });
+    track.addEventListener("click", (e) => { if (moved) e.preventDefault(); }, true);
   });
-  window.addEventListener("mouseup", () => {
-    if (!isDown) return;
-    isDown = false; track.classList.remove("is-dragging");
-  });
-  track.addEventListener("mousemove", (e) => {
-    if (!isDown) return;
-    const dx = e.pageX - startX;
-    if (Math.abs(dx) > 4) moved = true;
-    track.scrollLeft = startLeft - dx;
-  });
-  track.addEventListener("click", (e) => { if (moved) e.preventDefault(); }, true);
 
   /* ── Reveal on scroll + count-up numbers ── */
   const countUp = (el) => {

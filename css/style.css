@@ -287,6 +287,11 @@ ul { list-style: none; }
 .room-card h3 { font-family: var(--en); font-weight: 400; font-size: 1.85rem; line-height: 1.2; }
 .room-card .ko { font-family: var(--ko-serif); font-size: 0.92rem; color: rgba(246,241,234,0.6); margin-top: 2px; }
 .room-card .tags { margin-top: 12px; font-size: 0.82rem; letter-spacing: 0.02em; color: rgba(246,241,234,0.8); border-top: 1px solid var(--line-light); padding-top: 12px; }
+.rooms__group + .rooms__group { margin-top: 90px; }
+.rooms__group-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid var(--line-light); }
+.rooms__group-en { font-family: var(--en); font-style: italic; color: var(--brass-soft); font-size: 1.05rem; letter-spacing: 0.08em; }
+.rooms__group-ko { font-family: var(--ko-serif); font-weight: 400; font-size: 1.5rem; margin-top: 4px; }
+.rooms__group-note { margin-top: 8px; font-size: 0.88rem; color: rgba(246,241,234,0.7); word-break: keep-all; }
 .rooms__foot { margin-top: 60px; }
 .rooms__common { font-size: 0.88rem; color: rgba(246,241,234,0.6); text-align: center; word-break: keep-all; }
 
@@ -439,6 +444,7 @@ ul { list-style: none; }
   .about__images { height: 110vw; max-height: 560px; }
   .rooftop__text { padding: 60px 5vw 90px; }
   .rooms__head { flex-direction: column; align-items: flex-start; gap: 28px; }
+  .rooms__group-head { flex-direction: column; align-items: flex-start; gap: 20px; }
   .room-card { flex-basis: 78vw; }
   .facility-list { grid-template-columns: 1fr; }
   .gallery__grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 42vw; }
